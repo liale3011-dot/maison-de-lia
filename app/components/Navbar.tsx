@@ -71,17 +71,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <Link
-          href="/"
-          style={{ color: navbarColor }}
-          className="shrink-0 text-center font-heading text-xl tracking-[0.12em] transition-colors duration-500 hover:opacity-60 md:text-2xl"
-        >
-          Maison de Lia
-          <span className="mt-1 block text-[8px] tracking-[0.35em]">
-            FLORAL STUDIO
-          </span>
-        </Link>
-
+    
         <nav className="hidden flex-1 items-center justify-end gap-7 md:flex lg:gap-9">
           {rightLinks.map((link) => (
             <Link

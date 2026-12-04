@@ -2,7 +2,6 @@
 import Link from "next/link";
 
 const links = [
-  { title: "ABOUT US", href: "/#about" },
   { title: "FLORAL COLLECTION", href: "/collections" },
   { title: "WORKSHOPS", href: "/workshops" },
   { title: "FLORAL ACADEMY", href: "/floral-academy" },

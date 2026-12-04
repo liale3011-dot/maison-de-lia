@@ -1,10 +1,11 @@
 
 "use client";
 
+import Image from "next/image";
 import { FormEvent } from "react";
 
-const contactPhone = "+1 000 000 0000";
-const contactEmail = "YOUR_EMAIL@example.com";
+const contactPhone = "+1 437 665 0214";
+const contactEmail = "contact@maisondeliafloral.com";
 
 export default function ContactSection() {
   const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
@@ -28,13 +29,9 @@ export default function ContactSection() {
   return (
     <section id="contact" className="scroll-mt-24">
 
-      {/* CONTACT INFORMATION - CREAM */}
+      {/* CONTACT INFORMATION */}
       <div className="bg-[#F8F3E7] px-8 py-20 text-[#0B0B3B] md:px-16 lg:px-24 md:py-24">
         <div className="mx-auto max-w-7xl">
-
-          <p className="mb-5 text-[10px] uppercase tracking-[0.35em] text-[#A58A5E]">
-            LET'S CREATE SOMETHING BEAUTIFUL
-          </p>
 
           <h2 className="font-heading text-5xl md:text-6xl">
             Contact Us
@@ -71,7 +68,7 @@ export default function ContactSection() {
                 LOCATION
               </p>
               <p className="text-base">
-                Toronto, Ontario, Canada
+                Toronto, Canada
               </p>
             </div>
 
@@ -79,24 +76,26 @@ export default function ContactSection() {
         </div>
       </div>
 
-      {/* NEWSLETTER - NAVY */}
-      <div className="bg-[#0B0B3B] px-6 py-20 text-center text-[#F8F3E7] md:py-28">
+      {/* NEWSLETTER - FLORAL BACKGROUND */}
+      <div className="relative isolate overflow-hidden px-6 py-24 text-center text-[#F8F3E7] md:py-36">
 
-        <div className="mx-auto max-w-3xl">
+        {/* BACKGROUND IMAGE */}
+        <div className="absolute inset-0 -z-20">
+          <Image
+            src="/images/images/hand-tied-bouquet.jpg"
+            alt="Maison de Lia floral arrangement"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
-          <div className="mb-7 flex justify-center gap-6">
-            <a
-              href="https://www.instagram.com/maisonde.lia/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              className="text-lg transition-opacity hover:opacity-50"
-            >
-              Instagram ↗
-            </a>
-          </div>
+        {/* DARK OVERLAY */}
+        <div className="absolute inset-0 -z-10 bg-[#08091D]/55" />
 
-          <p className="mb-5 text-[10px] uppercase tracking-[0.35em] text-[#A58A5E]">
+        <div className="relative mx-auto max-w-3xl">
+
+          <p className="mb-7 text-[10px] uppercase tracking-[0.3em] text-[#D5C09A]">
             NOTES FROM OUR FLORAL STUDIO
           </p>
 
@@ -104,7 +103,7 @@ export default function ContactSection() {
             Subscribe to our emails.
           </h2>
 
-          <p className="mt-5 text-sm leading-7 text-[#D6D1C5]">
+          <p className="mt-5 text-sm leading-7 text-[#F8F3E7]/90">
             Be the first to discover new collections,
             seasonal flowers and special updates from Maison de Lia.
           </p>
@@ -113,13 +112,13 @@ export default function ContactSection() {
             onSubmit={handleSubscribe}
             className="mx-auto mt-10 max-w-2xl"
           >
-            <div className="flex items-center rounded-full border border-[#F8F3E7]/70 px-6 py-2">
+            <div className="flex items-center rounded-full border border-[#F8F3E7]/80 px-6 py-2">
               <input
                 type="email"
                 name="email"
                 required
                 placeholder="Email address"
-                className="min-w-0 flex-1 bg-transparent py-3 text-sm text-[#F8F3E7] outline-none placeholder:text-[#D6D1C5]/70"
+                className="min-w-0 flex-1 bg-transparent py-3 text-sm text-[#F8F3E7] outline-none placeholder:text-[#F8F3E7]/70"
               />
 
               <button
@@ -135,8 +134,8 @@ export default function ContactSection() {
         </div>
       </div>
 
-      {/* FOOTER - CREAM */}
-      <footer className="bg-[#F8F3E7] px-6 py-8 text-[#0B0B3B] md:px-12">
+      {/* FOOTER - NAVY */}
+      <footer className="bg-[#0B0B3B] px-6 py-8 text-[#F8F3E7] md:px-12">
 
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
 
@@ -148,14 +147,14 @@ export default function ContactSection() {
           </a>
 
           <nav className="flex flex-wrap justify-center gap-6 text-[9px] uppercase tracking-[0.18em]">
-            <a href="/" className="hover:opacity-50">Home</a>
-            <a href="/collections" className="hover:opacity-50">Collections</a>
-            <a href="/workshops" className="hover:opacity-50">Workshops</a>
-            <a href="/floral-academy" className="hover:opacity-50">Academy</a>
-            <a href="#contact" className="hover:opacity-50">Contact</a>
+            <a href="/" className="transition-opacity hover:opacity-50">Home</a>
+            <a href="/collections" className="transition-opacity hover:opacity-50">Collections</a>
+            <a href="/workshops" className="transition-opacity hover:opacity-50">Workshops</a>
+            <a href="/floral-academy" className="transition-opacity hover:opacity-50">Academy</a>
+            <a href="#contact" className="transition-opacity hover:opacity-50">Contact</a>
           </nav>
 
-          <p className="text-[9px] tracking-[0.12em] text-[#55516A]">
+          <p className="text-[9px] tracking-[0.12em] text-[#F8F3E7]/60">
             © 2026 Maison de Lia
           </p>
 

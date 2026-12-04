@@ -38,7 +38,6 @@ export default function AboutPreview() {
         {/* CLOSED ENVELOPE */}
         {!isOpen && (
           <div className="mx-auto flex min-h-[280px] max-w-[560px] items-center justify-center animate-[fadeIn_0.7s_ease] sm:min-h-[350px]">
-
             <div className="relative w-full">
               <Image
                 src="/images/letterclose.png"
@@ -54,9 +53,9 @@ export default function AboutPreview() {
                 type="button"
                 onClick={() => setIsOpen(true)}
                 aria-label="Open Lia's letter"
-                className="absolute left-1/2 top-[65%] z-20 flex aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-transform duration-500 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                className="absolute left-1/2 top-[65%] z-20 flex aspect-square w-[42%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-transform duration-500 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
               >
-                <span className="relative block h-[65%] w-[65%]">
+                <span className="relative block h-[46%] w-[46%]">
                   <Image
                     src="/images/wax-logo.png"
                     alt=""
@@ -66,10 +65,6 @@ export default function AboutPreview() {
                   />
                 </span>
               </button>
-
-              <p className="absolute left-1/2 top-[88%] w-full -translate-x-1/2 text-center text-[8px] tracking-[0.2em] text-white/50 sm:text-[10px]">
-                CLICK THE SEAL TO OPEN
-              </p>
             </div>
           </div>
         )}
@@ -77,7 +72,6 @@ export default function AboutPreview() {
         {/* OPEN LETTER */}
         {isOpen && (
           <div className="mx-auto max-w-[850px] animate-[fadeIn_0.8s_ease]">
-
             <div className="relative flex flex-col items-center gap-[-10px] sm:min-h-[560px] sm:block">
 
               {/* POLAROID PHOTO */}
@@ -143,13 +137,10 @@ export default function AboutPreview() {
 
       {/* WHERE IT ALL BEGAN */}
       <section className="mx-auto max-w-6xl px-6 pb-28 pt-12 sm:px-10 sm:pb-40 sm:pt-20">
-
         <div className="relative mx-auto grid max-w-5xl grid-cols-1 items-center gap-14 md:grid-cols-2 md:gap-16">
 
           {/* PHOTO */}
           <div className="relative w-full md:mt-10">
-
-            {/* TITLE OVER THE PHOTO */}
             <h2 className="absolute -top-9 left-0 z-10 font-heading text-4xl font-light italic leading-[0.95] sm:-top-14 sm:text-6xl">
               Where It
               <br />
@@ -173,7 +164,6 @@ export default function AboutPreview() {
 
           {/* STORY */}
           <div className="max-w-xl md:pt-16">
-
             <p className="mb-5 text-[9px] uppercase tracking-[0.3em] text-white/50 sm:text-[10px]">
               The story behind the flowers
             </p>
@@ -207,7 +197,6 @@ export default function AboutPreview() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }
