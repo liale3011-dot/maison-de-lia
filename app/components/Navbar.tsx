@@ -6,13 +6,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const leftLinks = [
-  { label: "About", href: "/#about" },
-  { label: "Collections", href: "/collections" },
-  { label: "Workshops", href: "/workshops" },
+  { label: "About Us", href: "/#about" },
+  { label: "Shop", href: "/collections/daily-custom" },
+  { label: "Wedding & Event", href: "/collections/weddings" },
 ];
 
 const rightLinks = [
-  { label: "Academy", href: "/floral-academy" },
   { label: "Contact", href: "/#contact" },
 ];
 

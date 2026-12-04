@@ -23,11 +23,11 @@ export default function AboutPreview() {
         {/* TITLE */}
         <div className="mb-10 text-center sm:mb-14">
           <p className="mb-3 text-[9px] uppercase tracking-[0.35em] text-white/55 sm:text-[10px]">
-            A floral atelier · Toronto
+            A floral Atelier 
           </p>
 
           <h2 className="font-heading text-3xl font-light sm:text-5xl md:text-6xl">
-            A letter from Maison de Lia
+            A letter from Maison De Lia
           </h2>
 
           <p className="mt-4 font-body text-xs tracking-wide text-white/60 sm:text-sm">
@@ -75,7 +75,7 @@ export default function AboutPreview() {
             <div className="relative flex flex-col items-center gap-[-10px] sm:min-h-[560px] sm:block">
 
               {/* POLAROID PHOTO */}
-              <div className="relative z-10 w-[55%] max-w-[280px] -rotate-6 sm:absolute sm:left-[5%] sm:top-[8%] sm:w-[34%]">
+              <div className="relative z-10 w-[80%] max-w-[400px] -rotate-6 sm:absolute sm:left-[-8%] sm:top-[10%] sm:w-[45%]">
                 <Image
                   src="/images/polaroid.png"
                   alt="A Polaroid memory from Lia"
