@@ -4,27 +4,26 @@ import Link from "next/link";
 
 const collections = [
   {
-  number: "01",
-  title: "Daily & Custom Flowers",
-  subtitle: "Flowers for every moment.",
-  description:
-    "Thoughtfully arranged bouquets, vase arrangements and custom floral designs, made to bring beauty to everyday moments.",
-  image: "/images/bouquetpic.jpg",
-  href: "/collections/daily-custom",
-  linkText: "EXPLORE FLOWERS",
-},
-{
-  number: "02",
-  title: "Weddings & Events",
-  subtitle: "Flowers for your special moments.",
-  description:
-    "From bridal bouquets to ceremony installations and reception styling, we create florals that tell your story.",
-  image: "/images/wedding-flowers.jpg",
-  href: "/collections/weddings",
-  linkText: "EXPLORE EVENTS",
-},
+    number: "01",
+    title: "Daily & Custom Flowers",
+    subtitle: "Flowers for every moment.",
+    description:
+      "Thoughtfully arranged bouquets, vase arrangements and custom floral designs, made to bring beauty to everyday moments.",
+    image: "/images/images/hand-tied-bouquet.jpg",
+    href: "/collections/daily-custom",
+    linkText: "EXPLORE FLOWERS",
+  },
+  {
+    number: "02",
+    title: "Weddings & Events",
+    subtitle: "Flowers for your special moments.",
+    description:
+      "From bridal bouquets to ceremony installations and reception styling, we create florals that tell your story.",
+    image: "/images/wedding-work-2.jpg",
+    href: "/collections/weddings",
+    linkText: "EXPLORE EVENTS",
+  },
 ];
-
 export default function CollectionsPage() {
   return (
     <main className="min-h-screen bg-[#F8F3E7] text-[#0B0B3B]">

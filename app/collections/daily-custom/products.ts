@@ -27,7 +27,7 @@ export const products: Product[] = [
     subtitle: "A timeless hand-tied arrangement",
     description:
       "A beautifully balanced round bouquet featuring a thoughtful mix of seasonal flowers, colours, and textures. Perfect for birthdays, anniversaries, celebrations, or simply making someone's day.",
-    image: "/images/bouquetpic.jpg",
+    image: "/images/images/round-bouquet.jpg",
     sizes: [
       { name: "Petite", price: "$100" },
       { name: "Classique", price: "$160" },
@@ -44,7 +44,7 @@ export const products: Product[] = [
     subtitle: "Designed to be admired from the front",
     description:
       "A one-sided floral arrangement with a natural front-facing composition. Designed with seasonal blooms and layered textures, making it a lovely choice for gifting and special occasions.",
-    image: "/images/bouquetpic.jpg",
+    image: "/images/images/front-facing-bouquet.jpg",
     sizes: [
       { name: "Petite", price: "$100" },
       { name: "Classique", price: "$160" },
@@ -61,7 +61,7 @@ export const products: Product[] = [
     subtitle: "Your vision, our floral artistry",
     description:
       "A personalized bouquet created around your preferred colours, flowers, occasion, and budget. From soft and romantic to bold and artistic, every design is made especially for you.",
-    image: "/images/bouquetpic.jpg",
+    image: "/images/images/custom-mix-bouquet.jpg",
     price: "$70 – $350",
     extra:
       "Every custom design is different. Please message us to discuss your ideas and receive a personalized quote.",
@@ -91,7 +91,7 @@ export const products: Product[] = [
     subtitle: "Flowers for a beautiful space",
     description:
       "Seasonal flowers arranged in a carefully selected ceramic vase. Designed to complement your home, brighten a space, or become a thoughtful gift.",
-    image: "/images/vasepic.jpg",
+    image: "/images/ceramic.jpg",
     price: "From $150",
     extra:
       "Pricing depends on the ceramic vase, flower selection, and arrangement size. Please message us for more details.",
@@ -104,7 +104,7 @@ export const products: Product[] = [
     subtitle: "A little beauty, delivered regularly",
     description:
       "Make flowers part of everyday life. Enjoy seasonal arrangements delivered weekly or monthly. Subscription customers receive special pricing, making it easier to keep surprising someone you love with fresh flowers.",
-    image: "/images/bouquetpic.jpg",
+    image: "/images/daily-flowers.jpg",
     price: "From $50",
     extra:
       "Choose your preferred frequency, budget, and delivery details. Contact us to create your subscription plan.",
@@ -117,7 +117,7 @@ export const products: Product[] = [
     subtitle: "A special gift in a beautiful box",
     description:
       "A thoughtfully styled flower box filled with seasonal blooms. A lovely presentation for birthdays, anniversaries, celebrations, and special surprises.",
-    image: "/images/basketpic.jpg",
+    image: "/images/flower-boxes.jpg",
     sizes: [
       { name: "Petite", price: "$100" },
       { name: "Classique", price: "$160" },
