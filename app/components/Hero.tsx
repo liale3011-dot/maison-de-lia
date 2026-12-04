@@ -3,49 +3,35 @@ import Image from "next/image";
 export default function Hero() {
   return (
     <section
+      data-nav-theme="light"
       data-cursor="light"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden"
+      className="relative min-h-[68vh] overflow-hidden bg-[#0B0B3B] md:min-h-[72vh]"
     >
-      {/* Background Image */}
-      <Image
-        src="/images/hero.jpg"
-        alt="Maison de Lia"
-        fill
-        priority
-        className="object-cover"
-      />
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero.jpg"
+          alt="Maison de Lia floral atelier moodboard"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/35" />
+      </div>
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/30" />
-
-      {/* Hero Content */}
-      <div className="relative z-10 flex flex-col items-center px-6 text-center">
-
-        {/* Main Title */}
-        <h1 className="font-heading text-5xl tracking-[0.08em] text-white md:text-7xl">
+      <div className="relative z-10 flex min-h-[68vh] flex-col items-center justify-center px-5 pb-16 pt-24 text-center md:min-h-[72vh]">
+        <h1 className="font-heading text-5xl font-normal tracking-[-0.04em] text-[#F8F3E7] sm:text-6xl md:text-8xl lg:text-9xl">
           MAISON DE LIA
         </h1>
 
-        {/* Subtitle */}
-        <p className="mt-5 font-menu text-xs uppercase tracking-[0.35em] text-white/80">
-          Wedding Florals • Custom Bouquets • Workshops & Academy
+        <p className="mt-2 font-body text-xl italic tracking-wide text-[#F8F3E7] sm:text-2xl md:text-3xl">
+          Floral Atelier
         </p>
 
-        {/* Description */}
-        <p className="mt-8 max-w-2xl font-body text-sm italic leading-7 text-white/60">
+        <p className="absolute bottom-5 left-4 right-4 font-body text-xs italic leading-6 text-[#F8F3E7]/90 sm:bottom-7 sm:text-sm md:text-base">
           Proudly Vietnamese, bringing heartfelt floral artistry to Toronto
         </p>
-
-        {/* Explore Button */}
-       <a
-  href="#explore"
-  className="mt-14 rounded-full border border-white px-8 py-3 font-menu text-[11px] uppercase tracking-[0.35em] text-white transition-all duration-300 hover:bg-white hover:text-[#0B0B3B]"
->
-  Explore ↓
-</a>
-
       </div>
-
     </section>
   );
 }

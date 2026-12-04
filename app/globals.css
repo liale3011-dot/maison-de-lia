@@ -1,4 +1,9 @@
+
 @import "tailwindcss";
+
+/* ========================================
+   MAISON DE LIA — GLOBAL
+======================================== */
 
 :root {
   --background: #f8f3e7;
@@ -10,9 +15,24 @@ html {
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body);
+  font-family: var(--font-body), Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button {
+  cursor: pointer;
 }
 
 h1,
@@ -21,20 +41,663 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading);
-  font-weight: 300;
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 400;
 }
 
-a {
-  text-decoration: none;
+/* ========================================
+   FLORAL COLLECTIONS — /collections
+======================================== */
+
+.floral-collections {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 35px 6% 55px;
+  background: #25231f;
+  color: #f8f3e7;
+}
+
+.collections-background {
+  position: absolute;
+  inset: -18px;
+  z-index: -2;
+  background-image: url("/images/backgroundcollection.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(3px);
+  transform: scale(1.04);
+}
+
+.collections-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(29, 27, 23, 0.53);
+}
+
+.collections-content {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.collections-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.collections-heading p {
+  margin: 0;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.collections-heading span {
+  display: block;
+  width: 1px;
+  height: 32px;
+  margin-top: 16px;
+  background: rgba(248, 243, 231, 0.8);
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 70px);
+  align-items: start;
+}
+
+.collection-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  text-align: center;
+}
+
+.collection-image {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 0.82;
+  overflow: hidden;
+  background: #6b665b;
+}
+
+.collection-photo {
+  object-fit: cover;
+  filter: saturate(0.82);
+  transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+.image-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(45, 40, 32, 0.04);
+  transition: background 0.5s ease;
+}
+
+.collection-card:hover .collection-photo {
+  transform: scale(1.04);
+  filter: saturate(1);
+}
+
+.collection-card:hover .image-shade {
+  background: rgba(45, 40, 32, 0.12);
+}
+
+.collection-number {
+  margin-top: 12px;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(248, 243, 231, 0.85);
+}
+
+.collection-card h2 {
+  margin: 12px 0 0;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(14px, 1.35vw, 21px);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 1.5;
+}
+
+.collection-subtitle {
+  margin: 10px 0 0;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  line-height: 1.65;
+  color: rgba(248, 243, 231, 0.82);
+}
+
+.collection-divider {
+  width: 32px;
+  height: 1px;
+  margin-top: 18px;
+  background: rgba(248, 243, 231, 0.8);
+  transition: width 0.4s ease;
+}
+
+.collection-card:hover .collection-divider {
+  width: 52px;
+}
+
+.collection-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 16px;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.collection-arrow {
+  display: inline-block;
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.collection-card:hover .collection-arrow {
+  transform: translateX(5px);
+}
+
+/* ========================================
+   DAILY & CUSTOM FLOWERS — /collections/bouquets
+======================================== */
+
+.custom-page {
+  min-height: 100vh;
+  padding: 90px 5% 70px;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.custom-intro {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 8%;
+  align-items: start;
+}
+
+.custom-description h1 {
+  margin: 15px 0 30px;
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.custom-description p {
+  max-width: 650px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+/* Accordion */
+
+.custom-accordion-item {
+  border-top: 1px solid rgba(11, 11, 59, 0.3);
+}
+
+.custom-accordion-item:last-child {
+  border-bottom: 1px solid rgba(11, 11, 59, 0.3);
+}
+
+.custom-accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.custom-accordion-trigger span:last-child {
+  font-size: 20px;
+}
+
+.custom-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s ease, opacity 0.35s ease;
+}
+
+.custom-accordion-content.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-text {
+  min-height: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.accordion-text > p {
+  margin: 0 0 18px;
+}
+
+.custom-accordion-content.is-open .accordion-text {
+  padding-bottom: 18px;
+}
+
+/* How to order */
+
+.order-steps p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.order-steps strong {
+  font-weight: 500;
+}
+
+.order-steps .order-note {
+  margin-top: 24px;
+  font-style: italic;
+}
+
+/* Explore collection */
+
+.explore-flowers {
+  margin-top: 100px;
+}
+
+.explore-heading {
+  margin-bottom: 35px;
+}
+
+.explore-heading h2 {
+  margin-top: 10px;
+  font-size: clamp(30px, 3.5vw, 46px);
+  font-weight: 400;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.explore-card {
+  display: block;
   color: inherit;
 }
 
-button {
-  cursor: pointer;
+.explore-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.8;
+  overflow: hidden;
+  background: #e6dfd1;
 }
-/* Hide default cursor */
 
-* {
-  cursor: none !important;
+.explore-image img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.explore-card:hover .explore-image img {
+  transform: scale(1.04);
+}
+
+.explore-card h3 {
+  margin: 18px 0 8px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.explore-card > span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+  .custom-page {
+    padding: 65px 5% 55px;
+  }
+
+  .custom-intro {
+    gap: 5%;
+  }
+
+  .collection-card h2 {
+    font-size: 15px;
+  }
+
+  .collection-subtitle {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .floral-collections {
+    padding: 36px 7% 48px;
+  }
+
+  .collections-heading {
+    margin-bottom: 30px;
+  }
+
+  .collections-heading p {
+    font-size: clamp(23px, 6vw, 30px);
+    letter-spacing: 0.14em;
+  }
+
+  .collections-heading span {
+    height: 26px;
+    margin-top: 14px;
+  }
+
+  .collections-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .collection-image {
+    max-width: 320px;
+    aspect-ratio: 0.82;
+  }
+
+  .collection-card h2 {
+    font-size: 18px;
+  }
+
+  .collection-subtitle {
+    font-size: 13px;
+  }
+
+  .custom-intro {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .explore-flowers {
+    margin-top: 65px;
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ========================================
+   MAISON DE LIA — BOUQUET PAGE ADDITIONS
+   Scoped to .custom-page only
+======================================== */
+
+/* Intro layout */
+.custom-page {
+  color: #0b0b3b;
+}
+
+.custom-page .custom-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 8%;
+  align-items: start;
+}
+
+.custom-page .custom-intro-left {
+  max-width: 620px;
+}
+
+.custom-page .custom-eyebrow {
+  margin: 0 0 20px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.custom-page .custom-intro-left h1 {
+  margin: 0 0 25px;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(42px, 4.5vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.custom-page .custom-description {
+  max-width: 540px;
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Accordion */
+.custom-page .custom-accordion {
+  width: 100%;
+  border-top: 1px solid rgba(11, 11, 59, 0.3);
+}
+
+.custom-page .custom-accordion-item {
+  border-top: 0;
+  border-bottom: 1px solid rgba(11, 11, 59, 0.3);
+}
+
+.custom-page .custom-accordion-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  border: 0;
+  background: transparent;
+  color: #0b0b3b;
+  text-align: left;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.custom-page .custom-accordion-trigger span:last-child {
+  font-size: 20px;
+}
+
+.custom-page .custom-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s ease, opacity 0.35s ease;
+}
+
+.custom-page .custom-accordion-content.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.custom-page .accordion-text {
+  min-height: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.custom-page .custom-accordion-content.is-open .accordion-text {
+  padding-bottom: 20px;
+}
+
+.custom-page .accordion-text p {
+  margin: 0 0 16px;
+}
+
+.custom-page .accordion-text p:last-child {
+  margin-bottom: 0;
+}
+
+.custom-page .order-steps p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.custom-page .order-steps .order-note {
+  margin-top: 24px;
+  font-style: italic;
+}
+
+/* Explore the Collection */
+.custom-page .explore-collection {
+  margin-top: 0;
+  padding: 0 0 30px;
+}
+
+.custom-page .explore-heading {
+  margin-bottom: 35px;
+}
+
+.custom-page .explore-heading .custom-eyebrow {
+  margin-bottom: 12px;
+}
+
+.custom-page .explore-heading h2 {
+  margin: 0;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.custom-page .explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.custom-page .explore-card {
+  display: block;
+  min-width: 0;
+  color: #0b0b3b;
+}
+
+.custom-page .explore-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.8;
+  overflow: hidden;
+  background: #e6dfd1;
+}
+
+.custom-page .explore-image img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.custom-page .explore-card:hover .explore-image img {
+  transform: scale(1.04);
+}
+
+.custom-page .explore-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding-top: 18px;
+}
+
+.custom-page .explore-card-number {
+  margin: 0 0 8px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.custom-page .explore-card-info h3 {
+  margin: 0;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.custom-page .explore-card-subtitle {
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+.custom-page .explore-card-link {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(11, 11, 59, 0.3);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+/* Bouquet page responsive only */
+@media (max-width: 700px) {
+  .custom-page .custom-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .custom-page .custom-intro-left h1 {
+    font-size: 42px;
+  }
+
+  .custom-page .explore-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .custom-page .explore-heading h2 {
+    font-size: 38px;
+  }
+
+  .custom-page .explore-image {
+    aspect-ratio: 0.9;
+  }
+}
+html {
+  scroll-behavior: smooth;
 }

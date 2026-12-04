@@ -1,8 +1,9 @@
+
 import Link from "next/link";
 
 const links = [
-  { title: "ABOUT US", href: "/about" },
-  { title: "FLOWER COLLECTIONS", href: "/flower-collections" },
+  { title: "ABOUT US", href: "/#about" },
+  { title: "FLORAL COLLECTION", href: "/collections" },
   { title: "WORKSHOPS", href: "/workshops" },
   { title: "FLORAL ACADEMY", href: "/floral-academy" },
 ];
@@ -10,12 +11,12 @@ const links = [
 export default function Explore() {
   return (
     <section
-  id="explore"
-  data-cursor="light"
+      id="explore"
+      data-nav-theme="light"
+      data-cursor="light"
       className="bg-[#0B0B3B] py-36 text-white"
     >
       <div className="mx-auto max-w-6xl px-8">
-
         <p className="text-center font-body italic text-white/60">
           Discover
         </p>
@@ -28,7 +29,7 @@ export default function Explore() {
           <Link
             key={item.title}
             href={item.href}
-           className="group flex items-center justify-between border-b border-white/20 py-8 transition-all duration-300 hover:border-white hover:pl-4"
+            className="group flex items-center justify-between border-b border-white/20 py-8 transition-all duration-300 hover:border-white hover:pl-4"
           >
             <span className="font-menu text-sm tracking-[0.35em]">
               {item.title}
@@ -39,7 +40,6 @@ export default function Explore() {
             </span>
           </Link>
         ))}
-
       </div>
     </section>
   );

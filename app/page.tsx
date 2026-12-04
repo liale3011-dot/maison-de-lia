@@ -1,109 +1,75 @@
 
-"use client";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import Explore from "./components/Explore";
+import AboutPreview from "./components/AboutPreview";
+import ContactSection from "./components/ContactSection";
 
-import Link from "next/link";
-import { useState } from "react";
-
-const menuLeft = [
-  { label: "About", href: "/about" },
-  { label: "Collections", href: "/flower-collections" },
-  { label: "Workshops", href: "/workshops" },
-];
-
-const menuRight = [
-  { label: "Academy", href: "/floral-academy" },
-  { label: "Contact", href: "/contact" },
-];
-
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const mobileLinks = [...menuLeft, ...menuRight];
-
+export default function Home() {
   return (
-    <header className="fixed left-0 top-0 z-50 w-full">
-      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-6 py-6 md:px-10 md:py-8">
-        {/* Left menu */}
-        <nav className="hidden items-center gap-6 md:flex lg:gap-8">
-          {menuLeft.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-white transition-opacity duration-300 hover:opacity-60 lg:tracking-[0.22em]"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+    <main className="min-h-screen bg-[#0B0B3B]">
+      <Navbar />
 
-        {/* Center logo */}
-        <Link
-          href="/"
-          className="text-center text-white transition-opacity duration-300 hover:opacity-70"
-        >
-          <span className="block whitespace-nowrap font-heading text-xl tracking-[0.1em] md:text-2xl">
-            Maison de Lia
-          </span>
-          <span className="mt-1 block text-[8px] tracking-[0.3em]">
-            FLORAL STUDIO
-          </span>
-        </Link>
+      <Hero />
+      <Explore />
 
-        {/* Right menu */}
-        <nav className="hidden items-center justify-end gap-6 md:flex lg:gap-8">
-          {menuRight.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-white transition-opacity duration-300 hover:opacity-60 lg:tracking-[0.22em]"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+      {/* ABOUT */}
+      <section id="about" className="scroll-mt-24">
+        <AboutPreview />
+      </section>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          onClick={() => setIsOpen((prev) => !prev)}
-          className="absolute right-5 top-1/2 flex h-10 w-10 -translate-y-1/2 flex-col items-center justify-center gap-1.5 md:hidden"
-        >
-          <span
-            className={`h-px w-6 bg-white transition-transform duration-300 ${
-              isOpen ? "translate-y-1 rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`h-px w-6 bg-white transition-transform duration-300 ${
-              isOpen ? "-translate-y-1 -rotate-45" : ""
-            }`}
-          />
-        </button>
-      </div>
-
-      {/* Mobile dropdown */}
-      <div
-        className={`overflow-hidden bg-[#F8F3E7] transition-all duration-500 md:hidden ${
-          isOpen
-            ? "max-h-[420px] border-t border-[#0B0B3B]/10"
-            : "max-h-0"
-        }`}
+      {/* WEDDING COLLECTION */}
+      <section
+        id="wedding-2027"
+        className="grid grid-cols-1 bg-[#F8F3E7] text-[#0B0B3B] md:grid-cols-2"
       >
-        <nav className="flex flex-col px-7 py-3">
-          {mobileLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setIsOpen(false)}
-              className="border-b border-[#0B0B3B]/10 py-4 text-[10px] uppercase tracking-[0.22em] text-[#0B0B3B] last:border-0"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-    </header>
+        {/* IMAGE */}
+        <div className="relative min-h-[450px] md:min-h-[680px]">
+          <img
+            src="/images/wedding-work-2.jpg"
+            alt="Wedding florals by Maison de Lia"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+
+        {/* CONTENT */}
+        <div className="flex flex-col justify-center px-8 py-20 md:px-14 lg:px-20">
+          <p className="mb-6 text-[10px] uppercase tracking-[0.35em] text-[#A58A5E]">
+            WEDDINGS · 2027 COLLECTION
+          </p>
+
+          <h2 className="font-heading text-5xl leading-[1.1] md:text-6xl lg:text-7xl">
+            Your day,
+            <br />
+            <em>your story.</em>
+          </h2>
+
+          <div className="my-8 h-px w-16 bg-[#A58A5E]" />
+
+          <p className="max-w-md text-sm leading-8 text-[#55516A] md:text-base">
+            Thoughtfully designed wedding florals, created
+            to bring your vision to life. From bridal bouquets
+            to ceremony flowers and reception arrangements,
+            every detail is made with care.
+          </p>
+
+          <p className="mt-5 max-w-md text-sm leading-8 text-[#55516A]">
+            We are now welcoming 2027 wedding bookings.
+            Reserve your date early and enjoy our early
+            booking offer.
+          </p>
+
+          <a
+            href="/collections"
+            className="mt-10 inline-flex w-fit border border-[#0B0B3B] px-8 py-4 text-[10px] uppercase tracking-[0.2em] transition-all duration-300 hover:bg-[#0B0B3B] hover:text-[#F8F3E7]"
+          >
+            Explore Wedding Collection ↗
+          </a>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <ContactSection />
+    </main>
   );
 }

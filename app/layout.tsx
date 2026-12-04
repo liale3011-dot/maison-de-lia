@@ -1,3 +1,5 @@
+
+import NewsletterPopup from "./components/NewsletterPopup";
 import type { Metadata } from "next";
 import { Instrument_Serif, Lora, Inter } from "next/font/google";
 import "./globals.css";
@@ -33,7 +35,10 @@ export default function RootLayout({
       lang="en"
       className={`${heading.variable} ${body.variable} ${menu.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <NewsletterPopup />
+        {children}
+      </body>
     </html>
   );
 }
