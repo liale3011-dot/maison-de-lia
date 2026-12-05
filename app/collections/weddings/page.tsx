@@ -10,9 +10,8 @@ const services = [
       "Personal flowers, made to feel like an extension of you.",
     detail: "Bridal Bouquets · Bridesmaids · Boutonnieres · Corsages",
     images: [
-      "/images/bouquetpic.jpg",
-      "/images/bridal-bouquet-2.jpg",
-      "/images/bridal-bouquet-3.jpg",
+      "/images/bridal-bouquet.jpg",
+      "/images/bridal-bouquet1.jpg",
     ],
   },
   {
@@ -23,9 +22,8 @@ const services = [
     detail:
       "Ceremony Flowers · Reception Florals · Centerpieces · Installations",
     images: [
-      "/images/vasepic.jpg",
-      "/images/wedding-work-2.jpg",
-      "/images/wedding-work-3.jpg",
+      "/images/wedding-setting.jpg",
+      "/images/wedding-setting1.jpg",
     ],
   },
 ];
@@ -80,7 +78,7 @@ export default function WeddingsPage() {
       <section className="hero">
         <div className="hero-image">
           <Image
-            src="/images/bouquetpic.jpg"
+            src="/images/wedding-hero.jpg"
             alt="Wedding florals by Maison de Lia"
             fill
             priority
@@ -115,7 +113,7 @@ export default function WeddingsPage() {
       <section className="welcome-2027" id="welcome-2027">
         <div className="welcome-image">
           <Image
-            src="/images/bouquetpic.jpg"
+            src="/images/wedding-welcome.jpg"
             alt="Wedding bouquet by Maison de Lia"
             fill
             sizes="(max-width: 700px) 100vw, 50vw"
@@ -292,7 +290,7 @@ export default function WeddingsPage() {
       <section className="closing">
         <div className="closing-image">
           <Image
-            src="/images/bouquetpic.jpg"
+            src="/images/wedding-closing.jpg"
             alt="Floral inspiration by Maison de Lia"
             fill
             sizes="(max-width: 700px) 100vw, 50vw"
@@ -610,7 +608,7 @@ export default function WeddingsPage() {
           position: absolute;
           inset: 0;
           opacity: 0;
-          animation: serviceSlideshow 12s infinite;
+          animation: serviceSlideshow 8s infinite;
         }
 
         .service-slide:first-child {
@@ -630,15 +628,11 @@ export default function WeddingsPage() {
           animation-delay: 4s;
         }
 
-        .service-slide.slide-3 {
-          animation-delay: 8s;
-        }
-
         @keyframes serviceSlideshow {
           0% { opacity: 0; }
           5% { opacity: 1; }
-          30% { opacity: 1; }
-          36% { opacity: 0; }
+          45% { opacity: 1; }
+          50% { opacity: 0; }
           100% { opacity: 0; }
         }
 
