@@ -117,8 +117,7 @@ export default function DailyCustomPage() {
                       className={`text-lg transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
-                    >
-                    </span>
+                    />
                   </button>
 
                   <div
@@ -157,6 +156,7 @@ export default function DailyCustomPage() {
                   const current = Number(
                     size.price.replace(/[^0-9.]/g, "")
                   );
+
                   return current < lowest ? current : lowest;
                 }, Infinity)
               : product.price?.startsWith("From ")
@@ -164,37 +164,38 @@ export default function DailyCustomPage() {
                 : product.price ?? "Contact us";
 
             return (
-              <Link
-                key={product.slug}
-                href={`/collections/daily-custom/${product.slug}`}
-                className="group block"
-              >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#E9E3D8]">
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  <span className="absolute left-3 top-3 bg-[#F8F3E7] px-2 py-1 text-[8px] tracking-widest text-[#0B0B3B]">
-                    {product.number}
-                  </span>
-
-                  <div className="absolute bottom-3 right-3 bg-[#F8F3E7] px-3 py-2 text-[8px] tracking-[0.15em] text-[#0B0B3B] transition-colors duration-300 group-hover:bg-[#0B0B3B] group-hover:text-[#F8F3E7]">
-                    VIEW DETAILS 
+              <div key={product.slug} className="group block">
+                {/* CLICKABLE PRODUCT IMAGE */}
+                <Link
+                  href={`/collections/daily-custom/${product.slug}`}
+                  className="block"
+                  aria-label={`View ${product.title}`}
+                >
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#E9E3D8]">
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
                   </div>
-                </div>
+                </Link>
 
+                {/* PRODUCT INFORMATION */}
                 <div className="pt-4">
                   <p className="mb-2 text-[8px] uppercase tracking-[0.2em] text-[#A58A5E]">
                     {product.subtitle}
                   </p>
 
-                  <h2 className="font-heading text-base md:text-xl">
-                    {product.title}
-                  </h2>
+                  <Link
+                    href={`/collections/daily-custom/${product.slug}`}
+                    className="block w-fit"
+                  >
+                    <h2 className="font-heading text-base md:text-xl">
+                      {product.title}
+                    </h2>
+                  </Link>
 
-                  <div className="mt-3 flex items-center justify-between border-b border-[#0B0B3B]/15 pb-3">
+                  <div className="mt-3 flex items-center border-b border-[#0B0B3B]/15 pb-3">
                     <div>
                       <p className="mb-1 text-[7px] uppercase tracking-[0.2em] text-[#A58A5E]">
                         STARTING PRICE
@@ -207,13 +208,9 @@ export default function DailyCustomPage() {
                         {product.sizes ? "+" : ""}
                       </p>
                     </div>
-
-                    <span className="text-[8px] uppercase tracking-widest text-[#55516A]">
-                      Explore 
-                    </span>
                   </div>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>
