@@ -4,13 +4,6 @@
 import Image from "next/image";
 import { useState } from "react";
 
-const story = [
-  "Founder and floral designer behind Maison de Lia.",
-  "My journey with flowers began from a simple love for nature — the way every bloom has its own shape, texture, and quiet beauty.",
-  "Inspired by the changing seasons and the elegance found in nature, I create floral designs that feel organic, timeless, and full of emotion.",
-  "Every arrangement is thoughtfully crafted to celebrate meaningful moments and tell a story that is uniquely yours.",
-];
-
 export default function AboutPreview() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -23,7 +16,7 @@ export default function AboutPreview() {
         {/* TITLE */}
         <div className="mb-10 text-center sm:mb-14">
           <p className="mb-3 text-[9px] uppercase tracking-[0.35em] text-white/55 sm:text-[10px]">
-            A floral Atelier 
+            A floral Atelier
           </p>
 
           <h2 className="font-heading text-3xl font-light sm:text-5xl md:text-6xl">
@@ -37,7 +30,7 @@ export default function AboutPreview() {
 
         {/* CLOSED ENVELOPE */}
         {!isOpen && (
-          <div className="mx-auto flex min-h-[280px] max-w-[560px] items-center justify-center animate-[fadeIn_0.7s_ease] sm:min-h-[350px]">
+          <div className="mx-auto flex min-h-[400px] w-full max-w-[800] items-center justify-center animate-[fadeIn_0.7s_ease] sm:min-h-[550px]">
             <div className="relative w-full">
               <Image
                 src="/images/letterclose.png"
@@ -48,7 +41,7 @@ export default function AboutPreview() {
                 className="h-auto w-full"
               />
 
-              {/* CLICKABLE WAX SEAL */}
+              {/* WAX SEAL */}
               <button
                 type="button"
                 onClick={() => setIsOpen(true)}
@@ -72,10 +65,10 @@ export default function AboutPreview() {
         {/* OPEN LETTER */}
         {isOpen && (
           <div className="mx-auto max-w-[850px] animate-[fadeIn_0.8s_ease]">
-            <div className="relative flex flex-col items-center gap-[-10px] sm:min-h-[560px] sm:block">
+            <div className="relative flex flex-col items-center sm:min-h-[560px] sm:block">
 
               {/* POLAROID PHOTO */}
-              <div className="relative z-10 w-[80%] max-w-[400px] -rotate-6 sm:absolute sm:left-[-8%] sm:top-[10%] sm:w-[45%]">
+              <div className="relative z-10 w-[80%] max-w-[530px] -rotate-6 sm:absolute sm:left-[-5%] sm:top-[10%] sm:w-[55%]">
                 <Image
                   src="/images/polaroid.png"
                   alt="A Polaroid memory from Lia"
@@ -85,51 +78,16 @@ export default function AboutPreview() {
                 />
               </div>
 
-              {/* LETTER PAPER */}
-              <article className="relative z-20 mt-[-25px] w-[95%] rotate-[1deg] bg-[#FCF8EF] px-6 py-8 text-[#0B0B3B] shadow-2xl sm:absolute sm:left-[34%] sm:top-[10%] sm:mt-0 sm:w-[62%] sm:px-8 sm:py-9 md:px-10">
+              {/* HANDWRITTEN LETTER IMAGE */}
+              <div className="relative z-20 mt-[-25px] w-[95%] rotate-[1deg] drop-shadow-2xl sm:absolute sm:left-[50%] sm:top-[5%] sm:mt-0 sm:w-[62%]">
 
-                {/* CLOSE BUTTON */}
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Close the letter"
-                  className="absolute right-4 top-3 text-lg opacity-50 transition hover:opacity-100 sm:right-5 sm:top-4"
-                >
-                  ×
-                </button>
+                <img
+                  src="/images/letter.png"
+                  alt="A handwritten letter from Lia"
+                  className="block h-auto w-full"
+                />
+              </div>
 
-                <p className="mb-4 text-[8px] uppercase tracking-[0.2em] opacity-50 sm:mb-5 sm:text-[9px]">
-                  A personal note
-                </p>
-
-                <h3 className="mb-4 font-heading text-2xl italic sm:mb-5 sm:text-3xl">
-                  Dear flower lover,
-                </h3>
-
-                <div className="space-y-3 font-body text-[11px] leading-[1.9] sm:space-y-4 sm:text-xs sm:leading-[2] md:text-sm">
-                  {story.map((paragraph, index) => (
-                    <p
-                      key={paragraph}
-                      className="animate-[fadeIn_0.8s_ease_forwards]"
-                      style={{
-                        animationDelay: `${index * 0.3}s`,
-                      }}
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-
-                <div className="mt-6 sm:mt-7">
-                  <p className="font-heading text-2xl italic sm:text-3xl">
-                    With love,
-                  </p>
-
-                  <p className="mt-1 text-[9px] uppercase tracking-[0.25em]">
-                    Lia
-                  </p>
-                </div>
-              </article>
             </div>
           </div>
         )}
