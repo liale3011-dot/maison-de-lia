@@ -10,7 +10,7 @@ export default function ComingSoon({
     <main className="flex min-h-screen flex-col items-center justify-center bg-[#0B0B3B] px-6 text-center text-[#F8F3E7]">
 
       <p className="mb-8 text-[10px] uppercase tracking-[0.4em] text-[#A58A5E]">
-        MAISON DE LIA · FLORAL STUDIO
+        MAISON DE LIA · FLORAL ATELIER
       </p>
 
       <h1 className="font-heading text-5xl md:text-7xl">

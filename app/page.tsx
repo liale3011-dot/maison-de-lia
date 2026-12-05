@@ -1,4 +1,4 @@
-
+import FeaturedProducts from "./components/FeaturedProducts";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Explore from "./components/Explore";
@@ -35,7 +35,7 @@ export default function Home() {
         {/* CONTENT */}
         <div className="flex flex-col justify-center px-8 py-20 md:px-14 lg:px-20">
           <p className="mb-6 text-[10px] uppercase tracking-[0.35em] text-[#A58A5E]">
-            WEDDINGS · 2027 COLLECTION
+            WEDDINGS · 2027 
           </p>
 
           <h2 className="font-heading text-5xl leading-[1.1] md:text-6xl lg:text-7xl">
@@ -66,7 +66,10 @@ export default function Home() {
             Explore Wedding Flower
           </a>
         </div>
-      </section>
+           </section>
+
+      {/* FEATURED PRODUCTS */}
+      <FeaturedProducts />
 
       {/* CONTACT */}
       <ContactSection />
