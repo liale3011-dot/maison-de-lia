@@ -67,25 +67,24 @@ export default function AboutPreview() {
           <div className="mx-auto max-w-[850px] animate-[fadeIn_0.8s_ease]">
             <div className="relative flex flex-col items-center sm:min-h-[560px] sm:block">
 
-              {/* POLAROID PHOTO */}
-              <div className="relative z-10 w-[76%] max-w-[340px] -rotate-6 sm:absolute sm:left-[-5%] sm:top-[10%] sm:w-[55%] sm:max-w-[530px]">
-                <Image
-                  src="/images/polaroid.png"
-                  alt="A Polaroid memory from Lia"
-                  width={600}
-                  height={750}
-                  className="h-auto w-full drop-shadow-2xl"
-                />
-              </div>
-
-              {/* HANDWRITTEN LETTER IMAGE */}
-              <div className="relative z-20 mt-[-45px] w-[94%] max-w-[430px] rotate-[1deg] drop-shadow-2xl sm:absolute sm:left-[50%] sm:top-[5%] sm:mt-0 sm:w-[62%] sm:max-w-none">
-                <img
-                  src="/images/letter.png"
-                  alt="A handwritten letter from Lia"
-                  className="block h-auto w-full"
-                />
-              </div>
+             {/* POLAROID PHOTO */}
+<div className="relative z-10 w-[68%] max-w-[260px] -rotate-6 sm:absolute sm:left-[-5%] sm:top-[10%] sm:w-[55%] sm:max-w-[530px]">
+  <Image
+    src="/images/polaroid.png"
+    alt="A Polaroid memory from Lia"
+    width={600}
+    height={750}
+    className="h-auto w-full drop-shadow-2xl"
+  />
+</div>
+{/* HANDWRITTEN LETTER IMAGE */}
+<div className="relative z-20 mt-[-35px] w-[90%] max-w-[360px] rotate-[1deg] drop-shadow-2xl sm:absolute sm:left-[50%] sm:top-[5%] sm:mt-0 sm:w-[62%] sm:max-w-none">
+  <img
+    src="/images/letter.png"
+    alt="A handwritten letter from Lia"
+    className="block h-auto w-full"
+  />
+</div>
 
             </div>
           </div>
