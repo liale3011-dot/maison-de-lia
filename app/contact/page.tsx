@@ -202,15 +202,6 @@ export default function ContactPage() {
             <a href="/collections" className="transition-opacity hover:opacity-60">
               Collections
             </a>
-
-            <a href="/workshops" className="transition-opacity hover:opacity-60">
-              Workshops
-            </a>
-
-            <a href="/floral-academy" className="transition-opacity hover:opacity-60">
-              Academy
-            </a>
-
             <a href="/contact" className="transition-opacity hover:opacity-60">
               Contact
             </a>

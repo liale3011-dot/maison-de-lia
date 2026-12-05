@@ -2,7 +2,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -51,7 +50,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-6 py-5 md:px-10 md:py-7">
+      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center px-6 py-5 md:px-10 md:py-7">
 
         {/* LEFT MENU */}
         <nav className="hidden items-center gap-7 md:flex lg:gap-9">
@@ -66,24 +65,6 @@ export default function Navbar() {
             </Link>
           ))}
         </nav>
-
-        {/* CENTER LOGO */}
-        <Link
-          href="/"
-          aria-label="Maison de Lia homepage"
-          className="relative h-[58px] w-[42px] md:h-[68px] md:w-[49px]"
-        >
-          <Image
-            src="/logo/cursor-logo-navy.png"
-            alt="Lia"
-            fill
-            priority
-            sizes="68px"
-            className={`object-contain transition-opacity duration-500 ${
-              isWeddingOrBelow ? "opacity-100" : "opacity-90"
-            }`}
-          />
-        </Link>
 
         {/* RIGHT MENU */}
         <nav className="hidden items-center justify-end md:flex">

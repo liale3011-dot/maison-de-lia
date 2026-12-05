@@ -50,17 +50,7 @@ export default function Cursor() {
             : "border border-[#0B0B3B]/10 bg-[#F8F3E7]/30"
         }`}
       >
-        <Image
-          src={
-            light
-              ? "/logo/cursor-logo-white.png"
-              : "/logo/cursor-logo-navy.png"
-          }
-          alt=""
-          width={32}
-          height={32}
-          className="h-auto w-8 object-contain"
-        />
+    
       </div>
     </div>
   );

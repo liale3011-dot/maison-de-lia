@@ -60,10 +60,10 @@ export default function Home() {
           </p>
 
           <a
-            href="/collections"
+            href="/collections/weddings"
             className="mt-10 inline-flex w-fit border border-[#0B0B3B] px-8 py-4 text-[10px] uppercase tracking-[0.2em] transition-all duration-300 hover:bg-[#0B0B3B] hover:text-[#F8F3E7]"
           >
-            Explore Wedding Collection ↗
+            Explore Wedding Flower
           </a>
         </div>
       </section>
