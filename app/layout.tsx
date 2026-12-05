@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   title: "Maison de Lia",
   description: "Luxury Floral Atelier",
   icons: {
-    icon: "/logo/cursor-logo-navy.png",
-    shortcut: "/logo/cursor-logo-navy.png",
-    apple: "/logo/cursor-logo-navy.png",
+    icon: "/images/images/logo1.png",
+    shortcut: "/images/images/logo1.png",
+    apple: "/images/images/logo1.png",
   },
 };
 
