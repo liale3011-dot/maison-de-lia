@@ -89,15 +89,18 @@ export default function WeddingsPage() {
 
           <div className="hero-title">
             <p>MAISON DE LIA — WEDDING FLORALS</p>
+
             <h1>
               A love story,
               <br />
               <em>in full bloom.</em>
             </h1>
+
             <p className="hero-description">
               Thoughtfully designed florals for the moments
               you will remember forever.
             </p>
+
             <a href="#welcome-2027">
               DISCOVER OUR WEDDING COLLECTION ↘
             </a>
@@ -167,7 +170,9 @@ export default function WeddingsPage() {
 
       {/* INTRODUCTION */}
       <section className="intro">
-        <p className="eyebrow">A MORE PERSONAL KIND OF FLORAL DESIGN</p>
+        <p className="eyebrow">
+          A MORE PERSONAL KIND OF FLORAL DESIGN
+        </p>
 
         <div className="intro-grid">
           <h2>
@@ -185,13 +190,8 @@ export default function WeddingsPage() {
         </div>
       </section>
 
-      {/* TWO SERVICES WITH AUTOMATIC SLIDESHOW */}
+      {/* WEDDING SERVICES */}
       <section className="services" id="services">
-        <div className="section-top">
-          <p className="eyebrow">THE COLLECTION</p>
-          <span>01 — 02</span>
-        </div>
-
         <div className="services-grid">
           {services.map((service) => (
             <article className="service-card" key={service.no}>
@@ -209,21 +209,18 @@ export default function WeddingsPage() {
                     />
                   </div>
                 ))}
-
-                <span className="service-photo-number">
-                  {service.no}
-                </span>
-
-                <span className="service-photo-arrow">↗</span>
               </div>
 
               <div className="service-text">
-                <p className="eyebrow">MAISON DE LIA FLORAL DESIGN</p>
                 <h3>{service.title}</h3>
+
                 <p className="service-description">
                   {service.description}
                 </p>
-                <p className="service-detail">{service.detail}</p>
+
+                <p className="service-detail">
+                  {service.detail}
+                </p>
               </div>
             </article>
           ))}
@@ -234,11 +231,13 @@ export default function WeddingsPage() {
       <section className="packages" id="packages">
         <div className="packages-intro">
           <p className="eyebrow">WEDDING FLORAL PACKAGES</p>
+
           <h2>
             Your day,
             <br />
             <em>your own kind of beautiful.</em>
           </h2>
+
           <p>
             Three curated collections, each with room to make it your own.
             Consider these a starting point for your wedding vision.
@@ -257,6 +256,7 @@ export default function WeddingsPage() {
 
               <div className="package-includes">
                 <p className="eyebrow">THE COLLECTION INCLUDES</p>
+
                 <ul>
                   {item.includes.map((feature) => (
                     <li key={feature}>{feature}</li>
@@ -266,7 +266,10 @@ export default function WeddingsPage() {
 
               <div className="package-action">
                 <p>{item.price}</p>
-                <Link href={`/collections/weddings/packages/${item.no}`}>
+
+                <Link
+                  href={`/collections/weddings/packages/${item.no}`}
+                >
                   VIEW PACKAGE <span>↗</span>
                 </Link>
               </div>
@@ -565,24 +568,9 @@ export default function WeddingsPage() {
           max-width: 390px;
         }
 
-        /* TWO SERVICES */
+        /* WEDDING SERVICES */
         .services {
           padding: 0 8% 110px;
-        }
-
-        .section-top {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding-bottom: 20px;
-          border-bottom: 1px solid rgba(11, 11, 59, 0.22);
-          margin-bottom: 38px;
-        }
-
-        .section-top > span {
-          font-size: 10px;
-          letter-spacing: 1px;
-          color: var(--muted);
         }
 
         .services-grid {
@@ -636,31 +624,6 @@ export default function WeddingsPage() {
           100% { opacity: 0; }
         }
 
-        .service-photo-number {
-          position: absolute;
-          z-index: 2;
-          top: 14px;
-          left: 14px;
-          padding: 8px 10px;
-          background: var(--ivory);
-          color: var(--navy);
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: 13px;
-        }
-
-        .service-photo-arrow {
-          position: absolute;
-          z-index: 2;
-          right: 14px;
-          bottom: 14px;
-          display: grid;
-          place-items: center;
-          width: 35px;
-          height: 35px;
-          background: var(--navy);
-          color: var(--ivory);
-        }
-
         .service-text {
           padding-top: 22px;
         }
@@ -671,7 +634,7 @@ export default function WeddingsPage() {
           line-height: 1.15;
           letter-spacing: -0.7px;
           font-weight: 400;
-          margin: 13px 0;
+          margin: 0 0 13px;
         }
 
         .service-description {
@@ -858,6 +821,7 @@ export default function WeddingsPage() {
           letter-spacing: 3px;
         }
 
+        /* TABLET */
         @media (max-width: 900px) {
           .package-row {
             grid-template-columns: 30px 1fr 1fr;
@@ -886,6 +850,7 @@ export default function WeddingsPage() {
           }
         }
 
+        /* MOBILE */
         @media (max-width: 700px) {
           .hero {
             padding: 10px;
