@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -84,8 +83,6 @@ export default function WeddingsPage() {
             priority
             sizes="100vw"
           />
-
-          <div className="hero-overlay" />
 
           <div className="hero-title">
             <p>MAISON DE LIA — WEDDING FLORALS</p>
@@ -328,7 +325,7 @@ export default function WeddingsPage() {
       </section>
 
       <style>{`
-        .wedding-editorial {
+              .wedding-editorial {
           --navy: #0B0B3B;
           --ivory: #F8F3E7;
           --gold: #B7A17D;
@@ -365,26 +362,15 @@ export default function WeddingsPage() {
           min-height: 520px;
           overflow: hidden;
           background: #d8d0c8;
-        }
-
-        .hero-image > img {
-          object-fit: cover;
-          object-position: center 55%;
-        }
-
-        .hero-overlay {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(
-            90deg,
-            rgba(11, 11, 59, 0.68) 0%,
-            rgba(11, 11, 59, 0.3) 50%,
-            rgba(11, 11, 59, 0.02) 100%
-          );
-        }
-
+        }   
+.hero-image > img {
+  object-fit: cover;
+  object-position: center 58%;
+  filter: brightness(0.78);
+}
         .hero-title {
           position: absolute;
+          z-index: 1;
           left: 8%;
           top: 50%;
           transform: translateY(-50%);
@@ -430,6 +416,7 @@ export default function WeddingsPage() {
 
         .hero-index {
           position: absolute;
+          z-index: 1;
           bottom: 24px;
           right: 25px;
           color: white;
@@ -456,7 +443,7 @@ export default function WeddingsPage() {
 
         .welcome-image img {
           object-fit: cover;
-          object-position: center;
+          object-position: center 75%;
         }
 
         .welcome-copy {
@@ -776,13 +763,14 @@ export default function WeddingsPage() {
 
         .closing-image {
           position: relative;
-          min-height: 500px;
+          min-height: 550px;
           background: #e8e0d3;
           overflow: hidden;
         }
 
         .closing-image img {
           object-fit: cover;
+          object-position: center 78%;
         }
 
         .closing-copy {
@@ -820,8 +808,7 @@ export default function WeddingsPage() {
           font-size: 11px;
           letter-spacing: 3px;
         }
-
-        /* TABLET */
+                /* TABLET */
         @media (max-width: 900px) {
           .package-row {
             grid-template-columns: 30px 1fr 1fr;
@@ -865,14 +852,7 @@ export default function WeddingsPage() {
             object-position: 58% center;
           }
 
-          .hero-overlay {
-            background: linear-gradient(
-              0deg,
-              rgba(11, 11, 59, 0.76) 0%,
-              rgba(11, 11, 59, 0.25) 70%,
-              rgba(11, 11, 59, 0.08) 100%
-            );
-          }
+
 
           .hero-title {
             left: 24px;
@@ -905,7 +885,11 @@ export default function WeddingsPage() {
           }
 
           .welcome-image {
-            min-height: 440px;
+            min-height: 480px;
+          }
+
+          .welcome-image img {
+            object-position: center 75%;
           }
 
           .welcome-copy h2 {
@@ -1016,19 +1000,16 @@ export default function WeddingsPage() {
           }
 
           .closing-image {
-            min-height: 400px;
+            min-height: 480px;
+          }
+
+          .closing-image img {
+            object-fit: cover;
+            object-position: center 78%;
           }
 
           .closing-copy {
-            padding: 60px 26px;
-          }
-
-          .closing-copy h2 {
-            font-size: 49px;
-          }
-
-          .closing-brand {
-            margin-top: 42px;
+            padding: 60px 9%;
           }
         }
 
