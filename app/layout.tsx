@@ -23,6 +23,11 @@ const menu = Inter({
 export const metadata: Metadata = {
   title: "Maison de Lia",
   description: "Luxury Floral Atelier",
+  icons: {
+    icon: "/logo/cursor-logo-navy.png",
+    shortcut: "/logo/cursor-logo-navy.png",
+    apple: "/logo/cursor-logo-navy.png",
+  },
 };
 
 export default function RootLayout({
