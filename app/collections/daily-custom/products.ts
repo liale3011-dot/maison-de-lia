@@ -134,7 +134,7 @@ export const products: Product[] = [
     subtitle: "A graceful floral tribute",
     description:
       "A round floral wreath thoughtfully designed to express sympathy, remembrance, and heartfelt condolences. Created with seasonal flowers in a respectful and elegant style.",
-    image: "/images/vasepic.jpg",
+    image: "/images/funeral-flowers.jpg",
     sizes: [
       { name: "Small", price: "$100" },
       { name: "Medium", price: "$150" },
