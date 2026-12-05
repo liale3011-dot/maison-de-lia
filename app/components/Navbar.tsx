@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -11,9 +12,7 @@ const leftLinks = [
   { label: "Wedding & Event", href: "/collections/weddings" },
 ];
 
-const rightLinks = [
-  { label: "Contact", href: "/#contact" },
-];
+const rightLinks = [{ label: "Contact", href: "/#contact" }];
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -22,19 +21,19 @@ export default function Navbar() {
 
   useEffect(() => {
     if (pathname !== "/") {
-  setIsWeddingOrBelow(
-    pathname.startsWith("/collections") || pathname === "/contact"
-  );
-  return;
-}
+      setIsWeddingOrBelow(
+        pathname.startsWith("/collections") || pathname === "/contact"
+      );
+      return;
+    }
 
     const handleScroll = () => {
       const weddingSection = document.getElementById("wedding-2027");
-
       if (!weddingSection) return;
 
-      const sectionTop = weddingSection.getBoundingClientRect().top;
-      setIsWeddingOrBelow(sectionTop <= 80);
+      setIsWeddingOrBelow(
+        weddingSection.getBoundingClientRect().top <= 80
+      );
     };
 
     handleScroll();
@@ -47,49 +46,66 @@ export default function Navbar() {
     };
   }, [pathname]);
 
-  const navbarColor = isWeddingOrBelow
-    ? "#0B0B3B"
-    : "#F8F3E7";
-
+  const navbarColor = isWeddingOrBelow ? "#0B0B3B" : "#F8F3E7";
   const allLinks = [...leftLinks, ...rightLinks];
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 md:px-10 md:py-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-6 py-5 md:px-10 md:py-7">
 
-        <nav className="hidden flex-1 items-center gap-7 md:flex lg:gap-9">
+        {/* LEFT MENU */}
+        <nav className="hidden items-center gap-7 md:flex lg:gap-9">
           {leftLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               style={{ color: navbarColor }}
-              className="text-[10px] uppercase tracking-[0.22em] transition-colors duration-500 hover:opacity-60"
+              className="whitespace-nowrap text-[11px] uppercase tracking-[0.22em] transition-opacity duration-500 hover:opacity-60"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-    
-        <nav className="hidden flex-1 items-center justify-end gap-7 md:flex lg:gap-9">
+        {/* CENTER LOGO */}
+        <Link
+          href="/"
+          aria-label="Maison de Lia homepage"
+          className="relative h-[58px] w-[42px] md:h-[68px] md:w-[49px]"
+        >
+          <Image
+            src="/logo/cursor-logo-navy.png"
+            alt="Lia"
+            fill
+            priority
+            sizes="68px"
+            className={`object-contain transition-opacity duration-500 ${
+              isWeddingOrBelow ? "opacity-100" : "opacity-90"
+            }`}
+          />
+        </Link>
+
+        {/* RIGHT MENU */}
+        <nav className="hidden items-center justify-end md:flex">
           {rightLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               style={{ color: navbarColor }}
-              className="text-[10px] uppercase tracking-[0.22em] transition-colors duration-500 hover:opacity-60"
+              className="whitespace-nowrap text-[11px] uppercase tracking-[0.22em] transition-opacity duration-500 hover:opacity-60"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
+        {/* MOBILE MENU BUTTON */}
         <button
           type="button"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
-          className="ml-4 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          className="absolute right-6 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
         >
           <span
             style={{ backgroundColor: navbarColor }}
@@ -106,6 +122,7 @@ export default function Navbar() {
         </button>
       </div>
 
+      {/* MOBILE MENU */}
       <div
         className={`overflow-hidden bg-[#F8F3E7] transition-all duration-500 md:hidden ${
           menuOpen
@@ -129,3 +146,4 @@ export default function Navbar() {
     </header>
   );
 }
+ 

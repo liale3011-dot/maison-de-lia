@@ -30,7 +30,7 @@ export default function AboutPreview() {
 
         {/* CLOSED ENVELOPE */}
         {!isOpen && (
-          <div className="mx-auto flex min-h-[400px] w-full max-w-[950px] items-center justify-center animate-[fadeIn_0.7s_ease] sm:min-h-[550px]">
+          <div className="mx-auto flex min-h-[400px] w-full max-w-[800px] items-center justify-center animate-[fadeIn_0.7s_ease] sm:min-h-[550px]">
             <div className="relative w-full">
               <Image
                 src="/images/letterclose.png"

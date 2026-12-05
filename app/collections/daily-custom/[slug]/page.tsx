@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../../components/Navbar";
+import InstagramInquiryButton from "./InstagramInquiryButton";
 import { products } from "../products";
 
 type Props = {
@@ -59,7 +60,6 @@ export default async function ProductDetailPage({ params }: Props) {
 
         {/* INFORMATION */}
         <div className="flex flex-col justify-center py-4 md:py-10">
-
           <h1 className="font-heading text-4xl leading-tight md:text-5xl lg:text-6xl">
             {product.title}
           </h1>
@@ -128,14 +128,7 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
 
           {/* CONTACT */}
-          <a
-            href="https://ig.me/m/maisonde.lia"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 inline-flex w-fit items-center justify-center border border-[#0B0B3B] bg-[#F8F3E7] px-9 py-4 text-[9px] uppercase tracking-[0.2em] text-[#0B0B3B] transition-colors duration-300 hover:bg-[#0B0B3B] hover:text-[#F8F3E7]"
-          >
-            INQUIRE ON INSTAGRAM ↗
-          </a>
+          <InstagramInquiryButton productTitle={product.title} />
 
           <p className="mt-4 text-[9px] leading-6 text-[#77718A]">
             Each arrangement is thoughtfully created with seasonal flowers.
