@@ -4,24 +4,20 @@ import Link from "next/link";
 
 const collections = [
   {
-    number: "01",
     title: "Daily & Custom Flowers",
     subtitle: "Flowers for every moment.",
     description:
       "Thoughtfully arranged bouquets, vase arrangements and custom floral designs, made to bring beauty to everyday moments.",
     image: "/images/images/hand-tied-bouquet.jpg",
     href: "/collections/daily-custom",
-    linkText: "EXPLORE FLOWERS",
   },
   {
-    number: "02",
     title: "Weddings & Events",
     subtitle: "Flowers for your special moments.",
     description:
       "From bridal bouquets to ceremony installations and reception styling, we create florals that tell your story.",
     image: "/images/images/wedding-welcome.jpg",
     href: "/collections/weddings",
-    linkText: "EXPLORE EVENTS",
   },
 ];
 
@@ -51,7 +47,7 @@ export default function CollectionsPage() {
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-2 md:gap-8">
           {collections.map((item) => (
             <Link
-              key={item.number}
+              key={item.title}
               href={item.href}
               className="group block"
             >
@@ -66,10 +62,6 @@ export default function CollectionsPage() {
 
               {/* CONTENT */}
               <div className="pt-7 text-[#F8F3E7] md:pt-9">
-                <p className="mb-4 text-[9px] tracking-[0.3em] text-[#D5C09A]">
-                  COLLECTION {item.number}
-                </p>
-
                 <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl">
                   {item.title}
                 </h2>
@@ -81,13 +73,6 @@ export default function CollectionsPage() {
                 <p className="mt-4 max-w-md text-xs leading-6 text-[#F8F3E7]/75 md:text-sm">
                   {item.description}
                 </p>
-
-                <div className="mt-7 inline-flex items-center gap-4 border-b border-[#D5C09A]/70 pb-2 text-[9px] tracking-[0.22em]">
-                  {item.linkText}
-                  <span className="transition-transform duration-300 group-hover:translate-x-2">
-                    →
-                  </span>
-                </div>
               </div>
             </Link>
           ))}
