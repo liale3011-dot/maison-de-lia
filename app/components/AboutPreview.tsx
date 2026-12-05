@@ -67,24 +67,25 @@ export default function AboutPreview() {
           <div className="mx-auto max-w-[850px] animate-[fadeIn_0.8s_ease]">
             <div className="relative flex flex-col items-center sm:min-h-[560px] sm:block">
 
-             {/* POLAROID PHOTO */}
-<div className="relative z-10 w-[68%] max-w-[260px] -rotate-6 sm:absolute sm:left-[-5%] sm:top-[10%] sm:w-[55%] sm:max-w-[530px]">
-  <Image
-    src="/images/polaroid.png"
-    alt="A Polaroid memory from Lia"
-    width={600}
-    height={750}
-    className="h-auto w-full drop-shadow-2xl"
-  />
-</div>
-{/* HANDWRITTEN LETTER IMAGE */}
-<div className="relative z-20 mt-[-35px] w-[90%] max-w-[360px] rotate-[1deg] drop-shadow-2xl sm:absolute sm:left-[50%] sm:top-[5%] sm:mt-0 sm:w-[62%] sm:max-w-none">
-  <img
-    src="/images/letter.png"
-    alt="A handwritten letter from Lia"
-    className="block h-auto w-full"
-  />
-</div>
+              {/* POLAROID PHOTO */}
+              <div className="relative z-10 w-[68%] max-w-[260px] -rotate-6 sm:absolute sm:left-[-5%] sm:top-[10%] sm:w-[55%] sm:max-w-[530px]">
+                <Image
+                  src="/images/polaroid.png"
+                  alt="A Polaroid memory from Lia"
+                  width={600}
+                  height={750}
+                  className="h-auto w-full drop-shadow-2xl"
+                />
+              </div>
+
+              {/* HANDWRITTEN LETTER IMAGE */}
+              <div className="relative z-20 mt-[-35px] w-[90%] max-w-[360px] rotate-[1deg] drop-shadow-2xl sm:absolute sm:left-[50%] sm:top-[5%] sm:mt-0 sm:w-[62%] sm:max-w-none">
+                <img
+                  src="/images/letter.png"
+                  alt="A handwritten letter from Lia"
+                  className="block h-auto w-full"
+                />
+              </div>
 
             </div>
           </div>
@@ -114,41 +115,49 @@ export default function AboutPreview() {
             </div>
 
             <p className="mt-3 text-right text-[8px] uppercase tracking-[0.25em] text-white/50">
-              Rooted in nature, made with love
+              Inspired by nature, shaped by artistry
             </p>
           </div>
 
           {/* STORY */}
           <div className="max-w-xl md:pt-16">
             <p className="mb-5 text-[9px] uppercase tracking-[0.3em] text-white/50 sm:text-[10px]">
-              The story behind the flowers
+              Our philosophy & inspiration
             </p>
 
             <h3 className="mb-6 font-heading text-2xl italic sm:text-3xl">
-              The beginning of a dream
+              Where nature meets artistry
             </h3>
 
             <div className="space-y-5 font-body text-sm leading-8 text-white/75">
               <p>
-                Maison de Lia was born from a love for the quiet beauty of
-                nature and the emotions flowers can express without words.
+                There is something extraordinary about flowers — their
+                natural imperfections, their fleeting beauty, and the way
+                each bloom holds its own character.
               </p>
 
               <p>
-                From discovering the art of floral design to creating
-                arrangements for meaningful celebrations, every step has
-                shaped the way I see flowers today.
+                At Maison de Lia, we find inspiration in these little
+                details. The softness of a petal, the movement of a stem,
+                the harmony of colours and textures. Each becomes part of
+                a creative process where nature and artistry come together.
               </p>
 
               <p>
-                My vision is to bring together natural textures, thoughtful
-                details, and timeless elegance — creating flowers that feel
-                personal, heartfelt, and uniquely yours.
+                We believe floral design is more than arranging flowers.
+                It is about creating an atmosphere, capturing a feeling,
+                and adding beauty to the moments that matter.
+              </p>
+
+              <p>
+                Whether marking a special occasion or simply bringing
+                beauty into everyday life, we hope each creation leaves
+                something meaningful behind.
               </p>
             </div>
 
             <p className="mt-7 font-heading text-xl italic sm:text-2xl">
-              Every flower has a story.
+              Let flowers speak what words cannot.
             </p>
           </div>
         </div>
