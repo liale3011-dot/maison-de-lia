@@ -26,7 +26,7 @@ export default function Home() {
         {/* IMAGE */}
         <div className="relative min-h-[450px] md:min-h-[680px]">
           <img
-            src="/images/wedding-work-2.jpg"
+            src="/images/images/wedding-welcome.jpg"
             alt="Wedding florals by Maison de Lia"
             className="absolute inset-0 h-full w-full object-cover"
           />
