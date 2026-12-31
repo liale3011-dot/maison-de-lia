@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
+import BackButton from "../../components/BackButton";
 import { products } from "./products";
 import { useState } from "react";
 
@@ -50,7 +51,7 @@ const information = [
           href="mailto:contact@maisondeliafloral.com"
           className="ml-1 underline underline-offset-4"
         >
-          Get in touch with us ↗
+          Get in touch with us 
         </a>
       </p>
     ),
@@ -66,89 +67,87 @@ export default function DailyCustomPage() {
 
       {/* INTRO + INFORMATION */}
       <section className="px-6 pb-16 pt-36 md:px-10 md:pb-24 md:pt-44">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
+        <div className="mx-auto max-w-[1400px]">
 
-          {/* LEFT CONTENT */}
-          <div className="flex flex-col justify-center">
-            <p className="mb-5 text-[9px] uppercase tracking-[0.3em] text-[#A58A5E]">
-              MAISON DE LIA · FLORAL STUDIO
-            </p>
-
-            <h1 className="font-heading text-5xl font-normal tracking-tight md:text-6xl lg:text-7xl">
-              Shop Flowers
-            </h1>
-
-            <p className="mt-7 max-w-xl text-sm leading-7 text-[#55516A] md:text-base">
-              Our curated selection of florals, designed around
-              colour, texture and seasonality. From signature
-              hand-tied bouquets to thoughtful floral arrangements,
-              every design reflects our love for flowers.
-            </p>
-
-            <p className="mt-5 max-w-xl text-sm leading-7 text-[#55516A] md:text-base">
-              Discover flowers for everyday moments, meaningful
-              celebrations and everything in between.
-            </p>
+          {/* BACK BUTTON */}
+          <div className="mb-12">
+            <BackButton />
           </div>
 
-          {/* RIGHT ACCORDION */}
-          <div className="flex flex-col justify-center">
-            {information.map((item, index) => {
-              const isOpen = activeInfo === index;
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
 
-              return (
-                <div
-                  key={item.title}
-                  onMouseEnter={() => setActiveInfo(index)}
-                  onMouseLeave={() => setActiveInfo(null)}
-                  className="border-t border-[#0B0B3B]/20 last:border-b"
-                >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveInfo(isOpen ? null : index)
-                    }
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left text-[10px] uppercase tracking-[0.2em] md:py-6 md:text-xs"
-                  >
-                    <span>{item.title}</span>
+            {/* LEFT CONTENT */}
+            <div className="flex flex-col justify-center">
+              <h1 className="font-heading text-5xl font-normal tracking-tight md:text-6xl lg:text-7xl">
+                Shop Flowers
+              </h1>
 
-                    <span
-                      className={`text-lg transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
+              <p className="mt-7 max-w-xl text-sm leading-7 text-[#55516A] md:text-base">
+                Our curated selection of florals, designed around
+                colour, texture and seasonality. From signature
+                hand-tied bouquets to thoughtful floral arrangements,
+                every design reflects our love for flowers.
+              </p>
 
+              <p className="mt-5 max-w-xl text-sm leading-7 text-[#55516A] md:text-base">
+                Discover flowers for everyday moments, meaningful
+                celebrations and everything in between.
+              </p>
+            </div>
+
+            {/* RIGHT ACCORDION */}
+            <div className="flex flex-col justify-center">
+              {information.map((item, index) => {
+                const isOpen = activeInfo === index;
+
+                return (
                   <div
-                    className={`grid transition-all duration-500 ease-in-out ${
-                      isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
-                    }`}
+                    key={item.title}
+                    onMouseEnter={() => setActiveInfo(index)}
+                    onMouseLeave={() => setActiveInfo(null)}
+                    className="border-t border-[#0B0B3B]/20 last:border-b"
                   >
-                    <div className="overflow-hidden">
-                      <div className="max-w-lg pb-6 pr-8 text-xs leading-7 text-[#55516A] md:text-sm">
-                        {item.content}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveInfo(isOpen ? null : index)
+                      }
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left text-[10px] uppercase tracking-[0.2em] md:py-6 md:text-xs"
+                    >
+                      <span>{item.title}</span>
+
+                      <span
+                        className={`text-lg transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    <div
+                      className={`grid transition-all duration-500 ease-in-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="max-w-lg pb-6 pr-8 text-xs leading-7 text-[#55516A] md:text-sm">
+                          {item.content}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
 
+          </div>
         </div>
       </section>
 
       {/* PRODUCT GRID */}
       <section className="mx-auto max-w-[1400px] px-6 pb-24 md:px-10">
-        <div className="mb-5 flex items-center justify-between border-b border-[#0B0B3B]/15 pb-4">
-          <p className="text-[9px] uppercase tracking-[0.25em] text-[#A58A5E]">
-            OUR FLORAL COLLECTION
-          </p>
-        </div>
-
         <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-7 md:gap-y-14">
           {products.map((product) => {
             const startingPrice = product.sizes
@@ -165,6 +164,7 @@ export default function DailyCustomPage() {
 
             return (
               <div key={product.slug} className="group block">
+
                 {/* CLICKABLE PRODUCT IMAGE */}
                 <Link
                   href={`/collections/daily-custom/${product.slug}`}
@@ -182,10 +182,7 @@ export default function DailyCustomPage() {
 
                 {/* PRODUCT INFORMATION */}
                 <div className="pt-4">
-                  <p className="mb-2 text-[8px] uppercase tracking-[0.2em] text-[#A58A5E]">
-                    {product.subtitle}
-                  </p>
-
+                
                   <Link
                     href={`/collections/daily-custom/${product.slug}`}
                     className="block w-fit"

@@ -26,6 +26,11 @@ export default async function ProductDetailPage({ params }: Props) {
     notFound();
   }
 
+  const productImages =
+    product.images && product.images.length > 0
+      ? product.images
+      : [product.image];
+
   return (
     <main className="min-h-screen bg-[#F8F3E7] text-[#0B0B3B]">
       <Navbar />
@@ -41,32 +46,43 @@ export default async function ProductDetailPage({ params }: Props) {
       </div>
 
       {/* PRODUCT DETAIL */}
-      <section className="mx-auto grid max-w-[1250px] grid-cols-1 gap-10 px-6 py-10 md:grid-cols-2 md:gap-20 md:px-12 md:py-16">
+      <section className="mx-auto grid max-w-[1450px] grid-cols-1 items-start gap-10 px-6 py-10 md:grid-cols-2 md:gap-14 md:px-12 md:py-16">
 
-        {/* IMAGE */}
+        {/* PRODUCT IMAGE GALLERY */}
         <div className="relative">
-          <div className="aspect-[4/5] overflow-hidden bg-[#E9E3D8]">
-            <img
-              src={product.image}
-              alt={product.title}
-              className="h-full w-full object-cover"
-            />
+          <div
+            className={`grid grid-cols-1 gap-2 ${
+              productImages.length > 1 ? "sm:grid-cols-2" : ""
+            }`}
+          >
+            {productImages.map((image, index) => (
+              <div
+                key={`${image}-${index}`}
+                className={`overflow-hidden bg-[#E9E3D8] ${
+                  productImages.length === 1
+                    ? "aspect-[4/5]"
+                    : "aspect-[4/5]"
+                }`}
+              >
+                <img
+                  src={image}
+                  alt={`${product.title} - Image ${index + 1}`}
+                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                />
+              </div>
+            ))}
           </div>
 
           <p className="mt-4 text-[8px] uppercase tracking-[0.25em] text-[#A58A5E]">
-            MAISON DE LIA · FLORAL STUDIO
+            MAISON DE LIA · FLORAL ATELIER
           </p>
         </div>
 
-        {/* INFORMATION */}
-        <div className="flex flex-col justify-center py-4 md:py-10">
+        {/* PRODUCT INFORMATION */}
+        <div className="flex flex-col justify-center py-4 md:sticky md:top-28 md:py-10">
           <h1 className="font-heading text-4xl leading-tight md:text-5xl lg:text-6xl">
             {product.title}
           </h1>
-
-          <p className="mt-3 font-heading text-lg italic text-[#55516A]">
-            {product.subtitle}
-          </p>
 
           <div className="my-8 border-t border-[#0B0B3B]/15" />
 
@@ -129,11 +145,6 @@ export default async function ProductDetailPage({ params }: Props) {
 
           {/* CONTACT */}
           <InstagramInquiryButton productTitle={product.title} />
-
-          <p className="mt-4 text-[9px] leading-6 text-[#77718A]">
-            Each arrangement is thoughtfully created with seasonal flowers.
-            Flower varieties and colours may vary depending on availability.
-          </p>
         </div>
       </section>
 

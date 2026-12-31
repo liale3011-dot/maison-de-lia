@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BackButton from "../../components/BackButton";
 
 const services = [
   {
@@ -84,9 +85,12 @@ export default function WeddingsPage() {
             sizes="100vw"
           />
 
-          <div className="hero-title">
-            <p>MAISON DE LIA — WEDDING FLORALS</p>
+          {/* BACK BUTTON */}
+          <div className="absolute left-5 top-5 z-20 md:left-7 md:top-7">
+            <BackButton />
+          </div>
 
+          <div className="hero-title">
             <h1>
               A love story,
               <br />
@@ -97,10 +101,6 @@ export default function WeddingsPage() {
               Thoughtfully designed florals for the moments
               you will remember forever.
             </p>
-
-            <a href="#welcome-2027">
-              DISCOVER OUR WEDDING COLLECTION ↘
-            </a>
           </div>
 
           <span className="hero-index">
@@ -121,17 +121,13 @@ export default function WeddingsPage() {
         </div>
 
         <div className="welcome-copy">
-          <p className="eyebrow">A NEW CHAPTER · 2027 WEDDINGS</p>
+          <p className="eyebrow">2027 WEDDINGS</p>
 
           <h2>
             For 2027
             <br />
             <em>Brides & Grooms</em>
           </h2>
-
-          <p className="welcome-subtitle">
-            Wedding Florals by Maison de Lia
-          </p>
 
           <p className="welcome-lead">
             Your wedding flowers should feel like you — intentional,
@@ -160,17 +156,13 @@ export default function WeddingsPage() {
           </p>
 
           <a href="#packages" className="welcome-button">
-            EXPLORE WEDDING PACKAGES <span>↗</span>
+            EXPLORE WEDDING PACKAGES
           </a>
         </div>
       </section>
 
       {/* INTRODUCTION */}
       <section className="intro">
-        <p className="eyebrow">
-          A MORE PERSONAL KIND OF FLORAL DESIGN
-        </p>
-
         <div className="intro-grid">
           <h2>
             Not simply flowers.
@@ -244,8 +236,6 @@ export default function WeddingsPage() {
         <div className="package-list">
           {packages.map((item) => (
             <article className="package-row" key={item.no}>
-              <span className="package-no">{item.no}</span>
-
               <div className="package-main">
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
@@ -266,8 +256,9 @@ export default function WeddingsPage() {
 
                 <Link
                   href={`/collections/weddings/packages/${item.no}`}
+                  className="package-button"
                 >
-                  VIEW PACKAGE <span>↗</span>
+                  VIEW PACKAGE
                 </Link>
               </div>
             </article>
@@ -298,8 +289,6 @@ export default function WeddingsPage() {
         </div>
 
         <div className="closing-copy">
-          <p className="eyebrow">SOMETHING UNIQUELY YOURS</p>
-
           <h2>
             Your story,
             <br />
@@ -317,10 +306,9 @@ export default function WeddingsPage() {
             rel="noreferrer"
             className="closing-link"
           >
-            INQUIRE ABOUT YOUR WEDDING ↗
+            INQUIRE ABOUT YOUR WEDDING
           </a>
 
-          <span className="closing-brand">MAISON DE LIA</span>
         </div>
       </section>
 
@@ -664,7 +652,7 @@ export default function WeddingsPage() {
 
         .package-row {
           display: grid;
-          grid-template-columns: 40px 1.05fr 1fr 0.65fr;
+          grid-template-columns: 1.05fr 1fr 0.65fr;
           gap: 25px;
           padding: 34px 0 38px;
           border-top: 1px solid rgba(248, 243, 231, 0.25);
@@ -723,16 +711,28 @@ export default function WeddingsPage() {
           margin: 0 0 25px;
         }
 
-        .package-action > a {
+        .package-action > .package-button {
           display: inline-flex;
           align-items: center;
-          gap: 14px;
+          justify-content: center;
+          min-height: 42px;
+          padding: 0 20px;
+          border: 1px solid var(--gold);
+          background: transparent;
+          color: var(--ivory);
           font-size: 9px;
           letter-spacing: 1.2px;
           text-decoration: none;
-          padding-bottom: 8px;
-          border-bottom: 1px solid var(--gold);
           white-space: nowrap;
+          transition: background-color 250ms ease, color 250ms ease,
+            border-color 250ms ease;
+        }
+
+        .package-action > .package-button:hover,
+        .package-action > .package-button:focus-visible {
+          background: var(--ivory);
+          border-color: var(--ivory);
+          color: var(--navy);
         }
 
         .package-note {
@@ -811,7 +811,7 @@ export default function WeddingsPage() {
                 /* TABLET */
         @media (max-width: 900px) {
           .package-row {
-            grid-template-columns: 30px 1fr 1fr;
+            grid-template-columns: 1fr 1fr;
           }
 
           .package-action {
@@ -949,7 +949,7 @@ export default function WeddingsPage() {
           }
 
           .package-row {
-            grid-template-columns: 25px 1fr;
+            grid-template-columns: 1fr;
             gap: 12px 16px;
             padding: 28px 0;
           }
@@ -966,7 +966,7 @@ export default function WeddingsPage() {
           }
 
           .package-includes {
-            grid-column: 2;
+            grid-column: 1;
           }
 
           .package-includes .eyebrow {
@@ -974,7 +974,7 @@ export default function WeddingsPage() {
           }
 
           .package-action {
-            grid-column: 2;
+            grid-column: 1;
             align-items: flex-start;
             flex-direction: column;
             gap: 17px;
@@ -985,7 +985,7 @@ export default function WeddingsPage() {
             font-size: 14px;
           }
 
-          .package-action > a {
+          .package-action > .package-button {
             font-size: 9px;
           }
 
