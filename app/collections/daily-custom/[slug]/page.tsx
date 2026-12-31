@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../../components/Navbar";
 import InstagramInquiryButton from "./InstagramInquiryButton";
+import ProductGallery from "./ProductGallery";
 import { products } from "../products";
 
 type Props = {
@@ -27,7 +28,7 @@ export default async function ProductDetailPage({ params }: Props) {
   }
 
   const productImages =
-    product.images && product.images.length > 0
+    product.images?.length > 0
       ? product.images
       : [product.image];
 
@@ -50,19 +51,21 @@ export default async function ProductDetailPage({ params }: Props) {
 
         {/* PRODUCT IMAGE GALLERY */}
         <div className="relative">
-          <div
-            className={`grid grid-cols-1 gap-2 ${
-              productImages.length > 1 ? "sm:grid-cols-2" : ""
-            }`}
-          >
+
+          {/* MOBILE: SINGLE IMAGE CAROUSEL */}
+          <div className="md:hidden">
+            <ProductGallery
+              images={productImages}
+              title={product.title}
+            />
+          </div>
+
+          {/* DESKTOP: ORIGINAL IMAGE GRID */}
+          <div className="hidden grid-cols-2 gap-2 md:grid">
             {productImages.map((image, index) => (
               <div
-                key={`${image}-${index}`}
-                className={`overflow-hidden bg-[#E9E3D8] ${
-                  productImages.length === 1
-                    ? "aspect-[4/5]"
-                    : "aspect-[4/5]"
-                }`}
+                key={image}
+                className="aspect-[4/5] overflow-hidden bg-[#E9E3D8]"
               >
                 <img
                   src={image}
@@ -78,7 +81,7 @@ export default async function ProductDetailPage({ params }: Props) {
           </p>
         </div>
 
-        {/* PRODUCT INFORMATION */}
+        {/* INFORMATION */}
         <div className="flex flex-col justify-center py-4 md:sticky md:top-28 md:py-10">
           <h1 className="font-heading text-4xl leading-tight md:text-5xl lg:text-6xl">
             {product.title}
