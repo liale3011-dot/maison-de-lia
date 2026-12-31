@@ -50,36 +50,10 @@ export default async function ProductDetailPage({ params }: Props) {
       <section className="mx-auto grid max-w-[1450px] grid-cols-1 items-start gap-10 px-6 py-10 md:grid-cols-2 md:gap-14 md:px-12 md:py-16">
 
         {/* PRODUCT IMAGE GALLERY */}
-        <div className="relative">
-
-          {/* MOBILE: SINGLE IMAGE CAROUSEL */}
-          <div className="md:hidden">
-            <ProductGallery
-              images={productImages}
-              title={product.title}
-            />
-          </div>
-
-          {/* DESKTOP: ORIGINAL IMAGE GRID */}
-          <div className="hidden grid-cols-2 gap-2 md:grid">
-            {productImages.map((image, index) => (
-              <div
-                key={image}
-                className="aspect-[4/5] overflow-hidden bg-[#E9E3D8]"
-              >
-                <img
-                  src={image}
-                  alt={`${product.title} - Image ${index + 1}`}
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
-                />
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-4 text-[8px] uppercase tracking-[0.25em] text-[#A58A5E]">
-            MAISON DE LIA · FLORAL ATELIER
-          </p>
-        </div>
+        <ProductGallery
+          images={productImages}
+          title={product.title}
+        />
 
         {/* INFORMATION */}
         <div className="flex flex-col justify-center py-4 md:sticky md:top-28 md:py-10">
